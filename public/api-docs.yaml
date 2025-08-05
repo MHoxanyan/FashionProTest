@@ -1,0 +1,208 @@
+openapi: 3.0.3
+info:
+  title: Comment & Post API
+  version: 1.0.0
+  description: API для работы с комментариями и постами
+
+paths:
+  /api/comments:
+    get:
+      summary: Получить список комментариев
+      responses:
+        '200':
+          description: Успешный ответ
+    post:
+      summary: Создать комментарий
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, post_id, content]
+              properties:
+                user_id:
+                  type: integer
+                post_id:
+                  type: integer
+                content:
+                  type: string
+      responses:
+        '201':
+          description: Успешное создание
+        '422':
+          description: Ошибка валидации
+
+  /api/comments/{id}:
+    get:
+      summary: Получить комментарий по ID
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      responses:
+        '200':
+          description: Успешный ответ
+    put:
+      summary: Обновить комментарий
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Успешное обновление
+        '422':
+          description: Ошибка валидации
+    delete:
+      summary: Удалить комментарий
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      responses:
+        '204':
+          description: Успешное удаление
+
+  /api/comments/byUser/{user_id}:
+    get:
+      summary: Получить комментарии по user_id
+      parameters:
+        - in: path
+          name: user_id
+          schema: { type: integer }
+          required: true
+      responses:
+        '200':
+          description: Успешный ответ
+
+  /api/comments/byPost/{post_id}:
+    get:
+      summary: Получить комментарии по post_id
+      parameters:
+        - in: path
+          name: post_id
+          schema: { type: integer }
+          required: true
+      responses:
+        '200':
+          description: Успешный ответ
+
+  /api/posts:
+    get:
+      summary: Получить список постов
+      responses:
+        '200':
+          description: Успешный ответ
+    post:
+      summary: Создать пост
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_id, content]
+              properties:
+                user_id:
+                  type: integer
+                content:
+                  type: string
+      responses:
+        '201':
+          description: Пост создан
+        '422':
+          description: Ошибка валидации
+
+  /api/posts/{id}:
+    get:
+      summary: Получить пост по ID
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      responses:
+        '200':
+          description: Успешный ответ
+    put:
+      summary: Обновить пост
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Пост обновлён
+        '422':
+          description: Ошибка валидации
+    delete:
+      summary: Удалить пост
+      parameters:
+        - in: path
+          name: id
+          schema: { type: integer }
+          required: true
+      responses:
+        '204':
+          description: Успешное удаление
+
+  /api/posts/byUser/{user_id}:
+    get:
+      summary: Получить посты по user_id
+      parameters:
+        - in: path
+          name: user_id
+          schema: { type: integer }
+          required: true
+      responses:
+        '200':
+          description: Успешный ответ
+
+components:
+  schemas:
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        post_id:
+          type: integer
+        content:
+          type: string
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        content:
+          type: string
